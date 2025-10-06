@@ -156,3 +156,27 @@ graph TB
 3. **管理アクセス**: Admin → Session Manager → VPC Endpoints → EC2
 4. **ログ監視**: EC2 → CloudWatch Logs
 5. **サービス通信**: GitLab Services ↔ PostgreSQL/Redis (同一インスタンス内)
+
+# GitLab on AWS Architecture(簡潔版)
+
+```mermaid
+graph LR
+    Users[Users] --> IGW[Internet Gateway]
+    IGW --> EC2[GitLab Instance c5.xlarge]
+    EC2 --> GitLab[GitLab Services]
+    EC2 --> SSM[Session Manager]
+    EC2 --> CW[CloudWatch Logs]
+    
+    subgraph "GitLab Services"
+        Web[Web UI :80/443]
+        SSH[Git SSH :22]
+        Registry[Container Registry]
+        Pages[GitLab Pages]
+    end
+    
+    classDef gitlab fill:#FC6D26,stroke:#333,stroke-width:2px,color:#fff
+    classDef aws fill:#FF9900,stroke:#333,stroke-width:2px,color:#fff
+    
+    class EC2,IGW aws
+    class Web,SSH,Registry,Pages gitlab
+```
